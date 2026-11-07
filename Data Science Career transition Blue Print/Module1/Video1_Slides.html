@@ -78,6 +78,7 @@
   /* ---------- pair ---------- */
   .pairhead { display: flex; align-items: center; gap: 30px; margin-bottom: 26px; }
   .num { font: 700 92px/1 var(--serif); color: var(--amber); }
+  .pairtitle { font: 700 54px/1 var(--serif); }
   .dots { display: flex; gap: 12px; }
   .dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--amber); opacity: .55; }
   .dots i.done { background: var(--amber); opacity: 1; }
@@ -298,31 +299,31 @@
       "notes": "Welcome to Module 1. Before we touch any tool, I want you to answer one question: who are you becoming?"
     },
     {
-      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "n": 1, "figNot": "coder", "figIs": "solver",
+      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "heading": "Data Scientist", "n": 1, "figNot": "coder", "figIs": "solver",
       "is": "A problem-solver first", "not": "A coder first",
       "line": "Python and SQL are _tools._ The *question* is the job.",
       "notes": "A data scientist is not a coder first. A data scientist is a problem-solver first. Python and SQL are tools; the question is the job."
     },
     {
-      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "n": 2, "figNot": "collector", "figIs": "detective",
+      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "heading": "Data Scientist", "n": 2, "figNot": "collector", "figIs": "detective",
       "is": "A detective", "not": "A model collector",
       "line": "*Why* is this happening? Is it *really* true?",
       "notes": "You're not a model collector. You're a detective: why is this happening, and is it really true?"
     },
     {
-      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "n": 3, "figNot": "corner", "figIs": "translator",
+      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "heading": "Data Scientist", "n": 3, "figNot": "corner", "figIs": "translator",
       "is": "A translator", "not": "Someone working alone in a corner",
       "line": "*Half the value* is explaining results.",
       "notes": "You're not someone working alone in a corner. You're a translator: half the value is explaining the results."
     },
     {
-      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "n": 4, "figNot": "frozen", "figIs": "balancer",
+      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "heading": "Data Scientist", "n": 4, "figNot": "frozen", "figIs": "balancer",
       "is": "Comfortable with uncertainty", "not": "Someone who needs one right answer",
       "line": "Probabilities. Trade-offs. *“It depends.”*",
       "notes": "You're not someone who needs one right answer. You're comfortable with uncertainty: probabilities, trade-offs, \"it depends.\""
     },
     {
-      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "n": 5, "figNot": "grinder", "figIs": "summit",
+      "kind": "pair", "theme": "dark", "bg": "", "stage": "", "heading": "Data Scientist", "n": 5, "figNot": "grinder", "figIs": "summit",
       "is": "Measured by decisions changed", "not": "Measured by accuracy scores",
       "line": "A simple model that’s *used* beats a perfect one nobody trusts.",
       "notes": "You're not measured by accuracy scores. You're measured by the decisions you change. A simple model that's used beats a perfect one nobody trusts."
@@ -564,7 +565,8 @@
       var total = all.filter(function (s) { return s.kind === "pair"; }).length, dots = "";
       for (var i = 1; i <= total; i++) dots += "<i class=\"" + (i < d.n ? "done" : i === d.n ? "cur" : "") + "\"></i>";
       return label + '<div class="area">' +
-        '<div class="pairhead" data-step="0"><span class="num">' + String(d.n).padStart(2, "0") + '</span><span class="dots">' + dots + "</span></div>" +
+        '<div class="pairhead" data-step="0"><span class="num">' + String(d.n).padStart(2, "0") + "</span>" +
+          (d.heading ? '<span class="pairtitle">' + md(d.heading) + "</span>" : "") + '<span class="dots">' + dots + "</span></div>" +
         '<div class="pair">' +
         '<div class="col-not fade" data-step="0"><div class="notdim">' + figure(d.figNot, "weak") +
         '<span class="tag not">IS NOT</span><div class="not-text"><span class="strike">' + esc(d.not) + "</span></div></div></div>" +
