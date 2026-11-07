@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Three Types of Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/deck.css">
+</head>
+<body>
+<script type="application/json" id="deck">
+{
+  "_help": "Edit the text here, not the code. Each slide has a 'kind' and its text fields, plus 'notes' (what to say). Kinds: title, statement, cards, profile, table, versus, match, list, quote, timeline, connect, confounder, pair, journey, close. Inside text: *word* = amber, _word_ = teal, ~word~ = muted grey, \\n = line break. Table cells can start with a flag: [us] [ca] [uk] [de] [fr]. 'bg' adds a faint data-science animation (title slide only by default). Settings: autoBuild true plays each slide's steps by itself; showChrome shows the progress bar; home is the page the ← button opens.",
+  "settings": {
+    "label": "MODULE 1 · VIDEO 3",
+    "autoBuild": false,
+    "autoBuildMs": 1600,
+    "showChrome": false,
+    "showStage": true,
+    "home": "index.html"
+  },
+  "slides": [
+    {
+      "kind": "title",
+      "size": "md",
+      "bg": "statistics",
+      "stage": "01 STATISTICS",
+      "hero": "trio",
+      "lines": [
+        "“Data scientist”",
+        "isn’t *one job*"
+      ],
+      "subtitle": "The 3 types of data scientist",
+      "notes": "Data scientist isn't one job. In this video, the three types of data scientist, with the same online store as before.",
+      "theme": "dark"
+    },
+    {
+      "kind": "cards",
+      "title": "Three *types*",
+      "cards": [
+        {
+          "icon": "ml",
+          "num": "01",
+          "title": "Machine learning",
+          "accent": "teal"
+        },
+        {
+          "icon": "ab",
+          "num": "02",
+          "title": "Experimentation",
+          "accent": "amber"
+        },
+        {
+          "icon": "causal",
+          "num": "03",
+          "title": "Causality",
+          "accent": "coral"
+        }
+      ],
+      "notes": "Three types: machine learning, experimentation, and causality.",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    },
+    {
+      "kind": "profile",
+      "num": "01",
+      "name": "Machine Learning\nData Scientist",
+      "accent": "teal",
+      "visual": "forecaster",
+      "question": "What will happen?",
+      "does": "Builds models that learn patterns from data, to predict",
+      "listTitle": "IN THE ONLINE STORE",
+      "bullet": "→",
+      "list": [
+        "Which customers will leave next month?",
+        "Is this transaction fraud?",
+        "How much will this customer spend next year?"
+      ],
+      "tags": [
+        "Python",
+        "Machine learning",
+        "Feature engineering",
+        "Model evaluation"
+      ],
+      "notes": "Type one, machine learning. The question is: what will happen? Who will leave, is this fraud, how much will they spend.",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    },
+    {
+      "kind": "profile",
+      "num": "02",
+      "name": "Experimentation\nData Scientist",
+      "accent": "amber",
+      "visual": "abtest",
+      "question": "Did this change really work?",
+      "does": "Designs and analyzes experiments, like A/B tests",
+      "listTitle": "THE A/B SPLIT",
+      "bullet": "•",
+      "list": [
+        "*A:* old checkout page, 50% of customers",
+        "*B:* new checkout page, 50% of customers",
+        "Did sales really go up? *Or was it just luck?*"
+      ],
+      "tags": [
+        "Statistics",
+        "A/B testing",
+        "Hypothesis testing",
+        "Sample size"
+      ],
+      "notes": "Type two, experimentation. Did this change really work? Half the customers see the old checkout, half the new one. Real effect, or just luck?",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    },
+    {
+      "kind": "profile",
+      "num": "03",
+      "name": "Causal Inference\nData Scientist",
+      "accent": "coral",
+      "visual": "detective",
+      "question": "Why did it happen?",
+      "does": "Finds the real cause behind a signal, not just what moves together",
+      "tags": [
+        "Deep statistics",
+        "Causal inference methods"
+      ],
+      "notes": "Type three, causality. Why did it happen? Finding the real cause, not just what moves together.",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    },
+    {
+      "kind": "statement",
+      "kicker": "CORRELATION IS NOT CAUSATION",
+      "text": "Moving together\n*≠ one causes the other*",
+      "notes": "Because moving together is not the same as one causing the other.",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    },
+    {
+      "kind": "confounder",
+      "title": "Does ice cream cause *sunburns?*",
+      "tag": "The hidden cause = a “confounder”",
+      "notes": "Ice cream sales and sunburns rise together. Does ice cream cause sunburns? No. The hidden cause is hot, sunny weather. That's a confounder.",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    },
+    {
+      "kind": "versus",
+      "title": "Does the loyalty program make\ncustomers *spend more?*",
+      "mid": "or",
+      "left": {
+        "kicker": "A",
+        "head": "The program makes people spend more"
+      },
+      "right": {
+        "kicker": "B",
+        "head": "People who already spend a lot are the ones who join"
+      },
+      "foot": "You can’t force customers to quit the program, so you *can’t just run an A/B test.*",
+      "notes": "A business example: does the loyalty program make people spend more, or do big spenders just join it? You can't run an A/B test here.",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    },
+    {
+      "kind": "table",
+      "title": "The three types, *side by side*",
+      "size": "sm",
+      "widths": [
+        22,
+        22,
+        32,
+        24
+      ],
+      "cols": [
+        "",
+        "Main question",
+        "Online-store example",
+        "Core skills"
+      ],
+      "rowAccents": [
+        "teal",
+        "amber",
+        "coral"
+      ],
+      "rows": [
+        [
+          "Machine learning",
+          "What will happen?",
+          "Which customers will leave next month?",
+          "Python, ML, model evaluation"
+        ],
+        [
+          "Experimentation",
+          "Did this change work?",
+          "Did the new checkout page increase sales?",
+          "Statistics, A/B testing"
+        ],
+        [
+          "Causality",
+          "Why did it happen?",
+          "Does the loyalty program cause higher spending?",
+          "Deep statistics, causal methods"
+        ]
+      ],
+      "notes": "Side by side: predict, test, or find the cause. Same store, three different questions.",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    },
+    {
+      "kind": "close",
+      "size": "sm",
+      "hero": "crossroads",
+      "heroLabels": [
+        "Predict",
+        "Test",
+        "Why"
+      ],
+      "quote1": "Predict? Test?\nOr find the *real cause?*",
+      "quote2": "Many jobs mix two of them.",
+      "nextLabel": "NEXT",
+      "next": "One real problem, from the first meeting to the final result",
+      "notes": "Predict, test, or find the real cause. Many jobs mix two of them. Next: one real problem, from the first meeting to the final result.",
+      "theme": "dark",
+      "bg": "",
+      "stage": ""
+    }
+  ]
+}
+</script>
+<script src="../assets/deck-kinds.js"></script>
+<script src="../assets/deck.js"></script>
+</body>
+</html>
