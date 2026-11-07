@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (reel export script, if used later)
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Video exports and temporary frames (large, regenerate instead)
+*.mp4
+*.mov
+*.webm
+frames/
+exports/
+
+# OBS recordings and local scratch
+recordings/
+tmp/
+.env
