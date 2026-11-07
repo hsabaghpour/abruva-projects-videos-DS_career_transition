@@ -190,7 +190,8 @@ PAGE = r'''<!doctype html>
     if (!DECKS[i]) return;
     close(true);
     var f = document.createElement("iframe");
-    f.title = TITLES[i]; f.setAttribute("allow", "fullscreen"); f.setAttribute("allowfullscreen", "");
+    f.setAttribute("aria-label", TITLES[i]); // aria-label, not title: a title shows a hover tooltip in recordings
+    f.setAttribute("allow", "fullscreen"); f.setAttribute("allowfullscreen", "");
     f.srcdoc = DECKS[i];
     player.appendChild(f);
     current = i; body.classList.add("playing"); document.title = TITLES[i];
