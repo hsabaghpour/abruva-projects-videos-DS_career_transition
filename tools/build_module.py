@@ -36,6 +36,10 @@ M2_SECTIONS = [
      "about": "AI writes code, you still read it. What to focus on in pandas, and what to skip for now.", "len": "Slides + VS Code", "fig": "check", "num": 3},
     {"file": "Video4_Slides.html", "title": "Python, part 2: your checklist", "acc": "amber",
      "about": "NumPy, dates, charts and scikit-learn, then the full Python checklist.", "len": "Slides + VS Code", "fig": "clipboard", "num": 4},
+    {"file": "Video5_Slides.html", "title": "Statistics: making sense of data", "acc": "coral",
+     "about": "Mean vs median, spread, outliers, shape, correlation, then p-values and confidence intervals.", "len": "Slides + VS Code", "fig": "bell", "num": 5},
+    {"file": "Video6_Slides.html", "title": "Machine learning: the essentials", "acc": "cream",
+     "about": "Supervised vs unsupervised, then the 4 things to watch: regression or classification, train/test split, leakage, metrics.", "len": "~18–20 min", "fig": "gear", "num": 6},
 ]
 MODULES = [
     {"dir": "Module1", "name": "Module 1", "theme": "The data scientist", "sections": M1_SECTIONS},
@@ -67,6 +71,8 @@ FIGS = {
     "steps": '<path class="a" d="M8 112 H58 V92 H8 Z"/><path d="M58 112 V72 H92 V52 H126 V32 H156 V112 Z"/><circle cx="33" cy="34" r="10"/><path d="M33 44 V68 M24 90 L33 68 L42 90 M33 54 L50 44 L60 26"/>',
     "check": '<circle cx="34" cy="44" r="11"/><path d="M34 55 V84 M22 114 L34 84 L46 114 M34 66 L58 58 L72 50"/><rect x="78" y="22" width="70" height="60" rx="8"/><path d="M90 40 H120 M90 54 H134 M90 68 H112"/><path class="a" d="M118 92 L128 102 L148 78"/>',
     "clipboard": '<circle cx="34" cy="44" r="11"/><path d="M34 55 V84 M22 114 L34 84 L46 114 M34 66 L62 72 M34 66 L66 56"/><rect x="74" y="20" width="64" height="88" rx="8"/><path class="a" d="M84 44 L90 50 L100 38 M84 68 L90 74 L100 62 M84 92 L90 98 L100 86"/><path d="M108 44 H128 M108 68 H128 M108 92 H124"/>',
+    "bell": '<path class="a" d="M62 112 C92 112 96 30 112 30 C128 30 132 112 158 112"/><circle cx="30" cy="40" r="11"/><path d="M30 51 V82 M18 112 L30 82 L42 112 M30 62 L52 52 L68 46 M30 62 L16 82"/>',
+    "gear": '<circle cx="30" cy="40" r="11"/><path d="M30 51 V82 M18 112 L30 82 L42 112 M30 62 L54 56 L72 52 M30 62 L16 82"/><circle class="a" cx="118" cy="62" r="28"/><circle cx="118" cy="62" r="9"/><path class="a" d="M118 26 V34 M118 90 V98 M82 62 H90 M146 62 H154 M93 37 L99 43 M137 81 L143 87 M93 87 L99 81 M137 43 L143 37"/>',
     "dots": '<circle cx="30" cy="50" r="12"/><path d="M30 62 V90 M18 118 L30 90 L42 118 M30 72 L52 56 L66 34"/><path class="a" d="M82 30 L118 14 L150 50 L114 80 L80 66 Z"/><circle class="f" cx="82" cy="30" r="6"/><circle class="f" cx="150" cy="50" r="6"/><circle class="f" cx="80" cy="66" r="6"/>',
 }
 
