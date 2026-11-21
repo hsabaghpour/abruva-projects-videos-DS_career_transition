@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python for Data Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-dark: #10262B;
+    --cream: #F6F4EE;
+    --amber: #E3A33B;
+    --teal: #0E9AA3;
+    --coral: #D9775B;
+    --muted-on-dark: #7E9396;
+    --line-on-dark: #23434A;
+    --card: #15333A;
+    --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+    --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { background: var(--teal-dark); color: var(--cream); font-family: var(--sans); }
+
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--teal-dark); color: var(--cream); }
+
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s, visibility .45s; }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  /* Small label on every slide */
+  .label { position: absolute; left: 120px; top: 96px; font: 700 22px/1 var(--sans); letter-spacing: .22em; color: var(--amber); }
+  /* Text area: left ~65% (x 120 → 1230). Right side stays empty for the webcam. */
+  .area { position: absolute; left: 120px; top: 0; width: 1110px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+
+  /* Steps: data-step="n" appears on click n (0 = on arrival) */
+  [data-step] { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  [data-step].fade { transform: none; }
+  [data-step].on { opacity: 1; transform: none; }
+
+  /* Markup colors */
+  .a { color: var(--amber); }
+  .t { color: var(--teal); }
+  .m { color: var(--muted-on-dark); }
+
+  /* ---------- foundations (module welcome) ---------- */
+  .kicker { font: 700 30px/1 var(--sans); letter-spacing: .22em; color: var(--muted-on-dark); margin-bottom: 26px; }
+  .title-big { font: 700 112px/1.12 var(--serif); letter-spacing: -.01em; }
+  .rule { height: 4px; width: 0; background: var(--amber); margin: 44px 0 40px; transition: width 1s cubic-bezier(.2,.7,.2,1) .5s; }
+  .rule.on { width: 160px; }
+  .sub { font: 400 36px/1.4 var(--sans); opacity: .85; margin-bottom: 64px; }
+  .sub.on { opacity: .85; }
+  .boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .box { position: relative; background: var(--card); border: 2px solid var(--line-on-dark); border-top: 8px solid var(--c); border-radius: 18px; padding: 30px 28px 34px; min-height: 210px; display: flex; flex-direction: column; }
+  .box .bn { font: 700 24px/1 var(--sans); letter-spacing: .18em; color: var(--c); }
+  .box .bt { font: 700 38px/1.18 var(--serif); margin-top: auto; padding-top: 34px; }
+  .box.first { border-color: var(--c); background: rgba(14,154,163,.16); box-shadow: 0 0 0 6px rgba(14,154,163,.14); }
+  .box.first.on { animation: glow 2.6s ease-in-out 2.2s infinite; }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 0 6px rgba(14,154,163,.14); } 50% { box-shadow: 0 0 0 12px rgba(14,154,163,.26); } }
+  .box .here { position: absolute; left: 26px; bottom: -22px; font: 700 18px/1 var(--sans); letter-spacing: .18em; padding: 10px 14px; border-radius: 6px; background: var(--c); color: var(--cream); white-space: nowrap; transform-origin: 0 50%; }
+  .box.on .here { animation: pop .6s cubic-bezier(.3,1.5,.5,1) 1.9s both; }
+
+  /* ---------- timeline ---------- */
+  .title-md { font: 700 72px/1.18 var(--serif); }
+  .timeline { position: relative; display: grid; grid-template-columns: 250px 300px 1fr; gap: 40px; margin-top: 56px; }
+  .track, .track i { position: absolute; left: 14px; top: 222px; height: 4px; right: 0; background: var(--line-on-dark); }
+  .track i { left: 0; top: 0; right: auto; width: 22%; background: var(--amber); opacity: .75; transition: width 1s cubic-bezier(.2,.7,.2,1); }
+  .r1 .track i { width: 55%; }
+  .r2 .track i { width: 100%; }
+  .ev { position: relative; }
+  .ev .dot { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--teal-dark); border: 5px solid var(--c); margin-bottom: 22px; }
+  .ev.now .dot { background: var(--c); }
+  .ev .when { font: 700 30px/1 var(--sans); letter-spacing: .08em; color: var(--c); white-space: nowrap; }
+  .ev .what { font: 400 33px/1.35 var(--sans); margin-top: 18px; }
+  .bottom { margin-top: 70px; padding-left: 26px; border-left: 4px solid var(--amber); font: 700 40px/1.4 var(--serif); color: var(--amber); }
+
+  /* ---------- stick figures ---------- */
+  .fig { display: block; overflow: visible; }
+  .fig * { transform-box: fill-box; }
+  .fig .st { fill: none; stroke: var(--cream); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .thin { stroke-width: 4; }
+  .fig .gr { stroke: var(--cream); stroke-width: 3; opacity: .3; fill: none; }
+  .fig .amb { stroke: var(--amber); }
+  .fig .tl { stroke: var(--teal); }
+  .fig .cor { stroke: var(--coral); }
+  .fig .ambf { fill: var(--amber); }
+  .fig .tlf { fill: var(--teal); }
+  .fig .corf { fill: var(--coral); }
+  .fig .cf { fill: var(--cream); }
+  .fig text { font: 700 16px var(--sans); fill: var(--cream); }
+  .fig text.mono { font: 700 17px ui-monospace, Menlo, monospace; }
+  .fig.hero { position: absolute; left: 760px; top: 120px; width: 350px; height: 420px; }
+  .scene { width: 100%; height: 190px; margin-bottom: 18px; }
+  .ev.on .scene { animation: pop .8s cubic-bezier(.3,1.5,.5,1) .15s both; transform-origin: 50% 100%; }
+
+  /* Title hero: walks in and steps up onto the first stair (SQL) */
+  .on .a-walkin { animation: walkin 2s cubic-bezier(.4,0,.3,1) .6s both; }
+  @keyframes walkin { 0% { transform: translate(-95px, 50px); } 62% { transform: translate(-28px, 50px); } 80% { transform: translate(-8px, -14px); } 100% { transform: translate(0, 0); } }
+  .legA { transform: rotate(17deg); transform-origin: 50% 0; }
+  .legB { transform: rotate(-17deg); transform-origin: 50% 0; }
+  .on .legA { animation: swingA .31s ease-in-out .6s 4; }
+  .on .legB { animation: swingB .31s ease-in-out .6s 4; }
+  @keyframes swingA { 0%, 100% { transform: rotate(17deg); } 50% { transform: rotate(-17deg); } }
+  @keyframes swingB { 0%, 100% { transform: rotate(-17deg); } 50% { transform: rotate(17deg); } }
+  .on .a-stair { animation: rise .6s cubic-bezier(.3,1.4,.5,1) both; transform-origin: 50% 100%; }
+  @keyframes rise { 0% { opacity: 0; transform: scaleY(0); } 100% { opacity: 1; transform: scaleY(1); } }
+  .a-march { stroke-dasharray: 2 14; animation: march 1.2s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -32; } }
+
+  /* Loops */
+  .a-bob { animation: bob 2.4s ease-in-out infinite; }
+  .a-pulse { transform-origin: 50% 50%; animation: pulse 1.8s ease-in-out infinite; }
+  .a-glowstep { animation: glowstep 1.8s ease-in-out infinite; }
+  .a-blink { animation: blink 2.4s linear infinite; }
+  .a-wave { transform-origin: 0% 50%; animation: wave 1s ease-in-out infinite; }
+  .a-spin { transform-origin: 50% 50%; animation: spin 2.4s linear infinite; }
+  .a-spin2 { animation-duration: 1.7s; }
+  .a-typing { animation: typing .24s linear infinite; }
+  .a-caret { animation: caret 1s steps(1) infinite; }
+  .a-hype { transform-origin: 50% 100%; animation: hype .9s ease-in-out infinite; }
+  .a-flowR { animation: flowR 1.8s ease-in infinite; }
+  .a-flowL { animation: flowL 1.8s ease-in infinite; }
+  .d1 { animation-delay: .6s; } .d2 { animation-delay: 1.2s; } .d3 { animation-delay: .3s; } .d4 { animation-delay: .9s; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.5) translateY(24px); } 60% { opacity: 1; transform: scale(1.06); } 100% { transform: scale(1); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.14); opacity: 1; } }
+  @keyframes glowstep { 0%, 100% { opacity: .25; } 50% { opacity: .7; } }
+  @keyframes blink { 0%, 40% { opacity: .15; } 50%, 90% { opacity: 1; } 100% { opacity: .15; } }
+  @keyframes wave { 0%, 100% { transform: skewY(0); } 50% { transform: skewY(-14deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes typing { 50% { transform: translate(2px, 3px); } }
+  @keyframes caret { 50% { opacity: 0; } }
+  @keyframes hype { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+  @keyframes flowR { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(96px); opacity: 0; } }
+  @keyframes flowL { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(-80px, -22px); opacity: 0; } }
+  .slide:not(.active) .fig, .slide:not(.active) .fig * { animation-play-state: paused; }
+
+  /* ---------- intro: AI writes code, you read it ---------- */
+  .title-lg { font: 700 100px/1.12 var(--serif); letter-spacing: -.01em; }
+  .lead { font: 400 40px/1.4 var(--sans); }
+  .fig.wide { width: 1110px; height: 260px; margin-top: 56px; }
+  .fig.wide2 { width: 1110px; height: 170px; margin-top: 30px; }
+  .fig text.code { font: 500 25px ui-monospace, Menlo, monospace; fill-opacity: .65; }
+  .on .a-type { animation: typein .5s ease both; }
+  @keyframes typein { 0% { opacity: 0; transform: translateX(-14px); } 100% { opacity: 1; transform: none; } }
+  .a-read { animation: read3 4.2s steps(1) infinite; }
+  @keyframes read3 { 0% { transform: translateY(0); } 33.3% { transform: translateY(45px); } 66.6% { transform: translateY(90px); } }
+  .a-filter { animation: filter4 4s steps(1) infinite; }
+  @keyframes filter4 { 0% { transform: translateY(0); } 25% { transform: translateY(28px); } 50% { transform: translateY(56px); } 75% { transform: translateY(84px); } }
+  .a-scan { transform-origin: 0% 100%; animation: scan 3s ease-in-out infinite; }
+  @keyframes scan { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(6deg); } }
+  .badge { transform-origin: 50% 50%; }
+  .on .badge { animation: pop .6s cubic-bezier(.3,1.5,.5,1) 2.4s both; }
+  .chk { stroke-dasharray: 60; }
+  .on .chk { animation: draw .5s ease 2.9s both; }
+  @keyframes draw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+  .on .tick { animation: pop .45s cubic-bezier(.3,1.5,.5,1) both; }
+
+  /* ---------- focus / checklist columns ---------- */
+  .cols { display: grid; grid-template-columns: 650px 1fr; gap: 50px; margin-top: 36px; }
+  .cols.even { grid-template-columns: 1fr 1.12fr; margin-top: 26px; }
+  .colscene { display: block; width: 100%; height: 170px; margin-bottom: 14px; }
+  .ch { font: 700 25px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; padding-bottom: 16px; border-bottom: 3px solid currentColor; margin-bottom: 4px; white-space: nowrap; }
+  .ch small { font-size: 19px; letter-spacing: .12em; opacity: .7; margin-left: 10px; }
+  .ch.focus { color: var(--amber); }
+  .ch.skip { color: var(--muted-on-dark); }
+  .li { display: flex; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line-on-dark); font: 400 30px/1.3 var(--sans); }
+  .li .mk { flex: none; width: 28px; color: var(--amber); font-weight: 700; display: inline-block; }
+  .on .li .mk { animation: pop .45s cubic-bezier(.3,1.5,.5,1) both; }
+  .skipcol .li { font-size: 26px; color: var(--muted-on-dark); }
+  .skipcol .li .mk { color: var(--muted-on-dark); }
+  .mutefig .st { stroke: var(--muted-on-dark); }
+  .mutefig text { fill: var(--muted-on-dark); }
+  .cols.even .li { font-size: 28px; }
+  .bottom.tight { margin-top: 44px; }
+
+  /* ---------- chrome ---------- */
+  #progress { position: absolute; left: 0; top: 0; height: 4px; width: 100%; opacity: 0; transition: opacity .3s; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--amber); transition: width .4s; }
+  #counter { position: absolute; right: 120px; top: 92px; font: 500 20px var(--sans); opacity: 0; color: var(--muted-on-dark); transition: opacity .3s; }
+  body.chrome #progress, body.chrome #counter { opacity: 1; }
+
+  #black { position: fixed; inset: 0; background: #000; display: none; z-index: 20; }
+  body.black #black { display: block; }
+
+  .overlay { position: fixed; z-index: 30; background: rgba(8,20,23,.96); color: var(--cream); border: 1px solid #2c4b52; border-radius: 14px; font: 400 16px/1.6 var(--sans); padding: 26px 30px; display: none; }
+  #help { left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(560px, calc(100vw - 32px)); }
+  body.help #help { display: block; }
+  #help h2 { font: 700 20px var(--serif); margin-bottom: 12px; }
+  #help table { width: 100%; border-collapse: collapse; }
+  #help td { padding: 4px 0; vertical-align: top; }
+  #help td:first-child { font-family: ui-monospace, Menlo, monospace; color: var(--amber); width: 46%; padding-right: 12px; }
+  #jump { left: 16px; top: 16px; font-family: ui-monospace, Menlo, monospace; }
+  #notesbox { right: 16px; bottom: 16px; width: min(520px, calc(100vw - 32px)); }
+  body.notes-inline #notesbox { display: block; }
+  #error { position: fixed; inset: 0; z-index: 40; display: none; padding: 40px 16px; background: #10262B; color: #F6F4EE; font: 400 18px/1.6 var(--sans); }
+  #error pre { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; color: #E3A33B; margin-top: 12px; }
+
+  body.nomotion *, body.nomotion *::before, body.nomotion *::after { transition: none !important; animation: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="slides"></div>
+  <div id="progress"><i></i></div>
+  <div id="counter"></div>
+</div>
+<div id="black"></div>
+<div id="jump" class="overlay"></div>
+<div id="notesbox" class="overlay"></div>
+<div id="help" class="overlay">
+  <h2>Controls</h2>
+  <table>
+    <tr><td>→ ↓ Space PgDn, click</td><td>Next</td></tr>
+    <tr><td>← ↑ PgUp Backspace</td><td>Previous (or click the left edge)</td></tr>
+    <tr><td>Home / End</td><td>First / last slide</td></tr>
+    <tr><td>number + Enter</td><td>Jump to slide</td></tr>
+    <tr><td>F</td><td>Fullscreen</td></tr>
+    <tr><td>N</td><td>Speaker notes (separate window, so OBS doesn't record them)</td></tr>
+    <tr><td>B</td><td>Black screen</td></tr>
+    <tr><td>M</td><td>Motion on / off</td></tr>
+    <tr><td>P</td><td>Progress bar and slide counter on / off</td></tr>
+    <tr><td>H</td><td>This help</td></tr>
+  </table>
+</div>
+<div id="error"></div>
+
+<script type="application/json" id="deck">
+{
+  "_help": "Edit the text here, not the code. Each slide has a 'kind' and 'notes' (what to say). Inside titles and lines: *word* = amber, _word_ = teal, ~word~ = muted grey, \\n = line break (list items are shown as plain text, so code names like value_counts are safe). intro: 'title', 'line', and 'code' (up to 3 short lines shown in the AI chat bubble; a check mark lands on it). Everything appears on arrival. focus: 'focusHead' + 'focus' items show on arrival; 'skipHead' + 'skip' items come on one click. checklist: 'columns' (each with 'head', 'sub' and 'items'); the first shows on arrival, the second and the bottom 'line' on one click. Settings: autoBuild true plays each slide's steps by itself, autoBuildMs apart, so you only click once per slide. showChrome true shows the progress bar and slide counter (they would appear in your recording).",
+  "settings": {
+    "label": "MODULE 2 · VIDEO 3",
+    "autoBuild": false,
+    "autoBuildMs": 1600,
+    "showChrome": false
+  },
+  "slides": [
+    {
+      "kind": "intro",
+      "title": "Python for\n*data science*",
+      "line": "AI writes code. *You still need to read it.*",
+      "code": [
+        "import pandas as pd",
+        "df = pd.read_csv(\"sales.csv\")",
+        "df.groupby(\"region\")[\"sales\"].sum()"
+      ],
+      "notes": "This video is Python for data science: the pandas essentials. AI writes code now. But you still need to read it, and check what it gives you. Let's open VS Code."
+    },
+    {
+      "kind": "focus",
+      "title": "Python, part 1:\nwhat to *focus on*",
+      "focusHead": "Focus on",
+      "focus": [
+        "Import libraries (pandas, NumPy)",
+        "Read files: CSV, Parquet, Excel",
+        "First look: head, shape, info, describe, isna",
+        "Filter, groupby, merge, value_counts"
+      ],
+      "skipHead": "Skip for now",
+      "skip": [
+        "Classes and advanced OOP",
+        "Web frameworks (Django, Flask)",
+        "Building packages"
+      ],
+      "notes": "So, what to focus on: import your libraries, read files, take a first look at the data, then filter, group, merge and count. [click] And what you can skip for now: classes and advanced OOP, web frameworks, building packages."
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var W = 1920, H = 1080;
+  var stage = document.getElementById("stage");
+  var slidesEl = document.getElementById("slides");
+  var body = document.body;
+
+  // ---------- load deck ----------
+  var deck;
+  try {
+    deck = JSON.parse(document.getElementById("deck").textContent);
+    if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) throw new Error("The JSON needs a non-empty \"slides\" list.");
+  } catch (e) {
+    var err = document.getElementById("error");
+    var msg = String(e && e.message || e);
+    var m = msg.match(/position (\d+)/);
+    if (m) {
+      var src = document.getElementById("deck").textContent;
+      var pos = +m[1], line = src.slice(0, pos).split("\n").length;
+      msg += "\n\nAround line " + line + " of the slide data:\n" + src.split("\n").slice(Math.max(0, line - 3), line + 2).join("\n");
+    }
+    err.innerHTML = "<h2>The slide text has an error, so the slides can't load.</h2><p>Check commas, quotes and brackets in the JSON block.</p><pre></pre>";
+    err.querySelector("pre").textContent = msg;
+    err.style.display = "block";
+    return;
+  }
+  var S = deck.settings || {};
+
+  // ---------- text markup ----------
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function md(s) {
+    return esc(s)
+      .replace(/\*(.+?)\*/g, '<span class="a">$1</span>')
+      .replace(/_(.+?)_/g, '<span class="t">$1</span>')
+      .replace(/~(.+?)~/g, '<span class="m">$1</span>')
+      .replace(/\n/g, "<br>");
+  }
+  var COLORS = { teal: "#0E9AA3", amber: "#E3A33B", coral: "#D9775B", cream: "#F6F4EE" };
+  function col(name) { return COLORS[name] || COLORS.teal; }
+
+  // ---------- stick-figure scenes ----------
+  // Title: four stairs (one per topic). A figure walks in, steps up onto the first stair (SQL)
+  // and points at the flag on top (where the module ends). The dotted path marches toward it.
+  function stairsHero(boxes) {
+    var g = '<line class="gr" x1="0" y1="400" x2="350" y2="400"/>';
+    boxes.slice(0, 4).forEach(function (b, i) {
+      var x = 60 + i * 70, top = 350 - i * 50, c = col(b.color);
+      g += '<g class="a-stair" style="animation-delay:' + (0.15 + i * 0.12) + 's">' +
+        '<rect x="' + x + '" y="' + top + '" width="70" height="' + (400 - top) + '" rx="4" fill="' + c + '" fill-opacity=".14" stroke="' + c + '" stroke-width="4"/>' +
+        '<text x="' + (x + 35) + '" y="' + (top + 30) + '" text-anchor="middle" style="font-size:' + ((b.short || "").length > 4 ? 14 : 16) + 'px">' + esc(b.short || "") + "</text></g>";
+    });
+    // first stair glows: we start here
+    g += '<rect class="a-glowstep" x="56" y="346" width="78" height="58" rx="6" fill="none" stroke="#0E9AA3" stroke-width="3"/>';
+    // flag on top of the last stair
+    g += '<line class="st thin" x1="310" y1="200" x2="310" y2="128"/><path class="ambf a-wave" d="M310 128 L346 140 L310 152 Z"/>' +
+      '<path class="st thin amb a-blink" d="M285 112 V126 M278 119 H292"/><path class="st thin amb a-blink d1" d="M340 96 V108 M334 102 H346"/>';
+    // the path ahead
+    g += '<path class="st thin amb a-march" d="M136 240 Q210 120 300 140"/>';
+    // the figure (stands on stair 1, feet at y=350)
+    g += '<g class="a-walkin"><g class="a-bob">' +
+      '<circle class="st" cx="95" cy="254" r="14"/><line class="st" x1="95" y1="268" x2="95" y2="310"/>' +
+      '<line class="st legA" x1="95" y1="310" x2="95" y2="350"/><line class="st legB" x1="95" y1="310" x2="95" y2="350"/>' +
+      '<path class="st" d="M95 282 L80 305"/><path class="st" d="M95 282 L116 268 L128 246"/></g></g>';
+    return '<svg class="fig hero fade" data-step="0" viewBox="0 0 350 420" aria-hidden="true">' + g + "</svg>";
+  }
+
+  var SCENES = {
+    // 1970s: an operator types the first query into an IBM mainframe; tape reels spin.
+    mainframe: { w: 250, svg:
+      '<line class="gr" x1="0" y1="180" x2="250" y2="180"/>' +
+      '<rect class="st thin" x="140" y="30" width="96" height="150" rx="6"/>' +
+      '<g class="a-spin"><circle class="st thin tl" cx="166" cy="64" r="17"/><path class="st thin tl" d="M166 49 V79 M151 64 H181"/></g>' +
+      '<g class="a-spin a-spin2"><circle class="st thin tl" cx="210" cy="64" r="17"/><path class="st thin tl" d="M210 49 V79 M195 64 H225"/></g>' +
+      '<circle class="ambf a-blink" cx="160" cy="112" r="5"/><circle class="tlf a-blink d1" cx="178" cy="112" r="5"/><circle class="ambf a-blink d2" cx="196" cy="112" r="5"/><circle class="tlf a-blink d3" cx="214" cy="112" r="5"/>' +
+      '<text x="188" y="160" text-anchor="middle" style="font-size:15px;letter-spacing:.12em">IBM</text>' +
+      '<circle class="st" cx="62" cy="92" r="13"/><line class="st" x1="62" y1="105" x2="62" y2="145"/>' +
+      '<path class="st" d="M50 180 L62 145 L74 180"/><path class="st" d="M62 118 L48 140"/>' +
+      '<path class="st a-typing" d="M62 118 L96 126 L136 120"/>' +
+      '<path class="st thin" d="M14 8 H116 A8 8 0 0 1 124 16 V40 A8 8 0 0 1 116 48 H76 L64 60 L62 48 H14 A8 8 0 0 1 6 40 V16 A8 8 0 0 1 14 8 Z"/>' +
+      '<text class="mono" x="20" y="34" style="fill:#E3A33B">SELECT<tspan class="a-caret">_</tspan></text>' },
+    // 2000s–2010s: the NoSQL hype. One figure waves a placard; the SQL database stays calmly where it is.
+    hype: { w: 300, svg:
+      '<line class="gr" x1="0" y1="180" x2="300" y2="180"/>' +
+      '<g class="a-hype"><line class="st thin" x1="112" y1="44" x2="112" y2="104"/>' +
+      '<rect x="56" y="4" width="114" height="42" rx="6" fill="#D9775B" fill-opacity=".18" stroke="#D9775B" stroke-width="4"/>' +
+      '<text x="113" y="32" text-anchor="middle" style="fill:#D9775B;font-size:19px">NoSQL!</text></g>' +
+      '<circle class="st" cx="80" cy="96" r="13"/><line class="st" x1="80" y1="109" x2="80" y2="148"/>' +
+      '<path class="st" d="M68 180 L80 148 L92 180"/><path class="st" d="M80 120 L100 108 L110 96"/><path class="st" d="M80 120 L60 106 L56 86"/>' +
+      '<text class="a-blink" x="30" y="70" style="font-size:26px;fill:#D9775B">!</text><text class="a-blink d1" x="186" y="76" style="font-size:22px;fill:#D9775B">!</text>' +
+      '<path d="M214 112 V164 A30 10 0 0 0 274 164 V112 Z" fill="#0E9AA3" fill-opacity=".2"/>' +
+      '<path class="st thin tl" d="M214 112 V164 A30 10 0 0 0 274 164 V112"/><ellipse class="st thin tl" cx="244" cy="112" rx="30" ry="10"/>' +
+      '<text x="244" y="148" text-anchor="middle">SQL</text>' },
+    // Today: an AI robot and a person both fetch data from the same SQL database; the person gets the idea.
+    today: { w: 480, svg:
+      '<line class="gr" x1="0" y1="180" x2="480" y2="180"/>' +
+      '<path class="st thin amb a-blink" d="M24 44 V58 M17 51 H31"/><path class="st thin amb a-blink d1" d="M140 30 V42 M134 36 H146"/><path class="st thin amb a-blink d2" d="M150 120 V132 M144 126 H156"/>' +
+      '<line class="st thin" x1="80" y1="58" x2="80" y2="44"/><circle class="ambf a-blink" cx="80" cy="40" r="6"/>' +
+      '<rect class="st thin" x="54" y="58" width="52" height="40" rx="9"/><circle class="tlf a-blink d3" cx="70" cy="78" r="5"/><circle class="tlf a-blink d3" cx="90" cy="78" r="5"/>' +
+      '<rect class="st thin" x="60" y="104" width="40" height="44" rx="6"/><line class="st thin" x1="70" y1="148" x2="70" y2="180"/><line class="st thin" x1="90" y1="148" x2="90" y2="180"/>' +
+      '<path class="st thin" d="M60 116 L44 136"/><path class="st thin" d="M100 116 L124 106"/>' +
+      '<text x="80" y="200" text-anchor="middle" style="font-size:14px;letter-spacing:.14em;opacity:.7">AI</text>' +
+      '<ellipse class="ambf a-pulse" cx="244" cy="138" rx="46" ry="50" style="opacity:.12"/>' +
+      '<path d="M214 100 V164 A30 10 0 0 0 274 164 V100 Z" fill="#0E9AA3" fill-opacity=".22"/>' +
+      '<path class="st thin tl" d="M214 100 V164 A30 10 0 0 0 274 164 V100"/><ellipse class="st thin tl" cx="244" cy="100" rx="30" ry="10"/>' +
+      '<text x="244" y="142" text-anchor="middle">SQL</text>' +
+      '<circle class="ambf a-flowR" cx="282" cy="128" r="5"/><circle class="ambf a-flowR d1" cx="282" cy="128" r="5"/><circle class="ambf a-flowR d2" cx="282" cy="128" r="5"/>' +
+      '<circle class="ambf a-flowL d3" cx="206" cy="128" r="5"/><circle class="ambf a-flowL d4" cx="206" cy="128" r="5"/>' +
+      '<circle class="st" cx="402" cy="92" r="13"/><line class="st" x1="402" y1="105" x2="402" y2="145"/>' +
+      '<path class="st" d="M390 180 L402 145 L414 180"/><path class="st" d="M402 118 L382 128"/><path class="st" d="M402 118 L422 102 L430 80"/>' +
+      '<path class="st thin amb a-blink" d="M434 34 V26 M410 58 H402 M458 58 H466 M417 41 L411 35 M451 41 L457 35"/>' +
+      '<circle class="ambf a-pulse" cx="434" cy="58" r="13"/><line class="st thin" x1="428" y1="76" x2="440" y2="76"/>' }
+  };
+  function scene(name) {
+    var s = SCENES[name]; if (!s) return "";
+    return '<svg class="fig scene" viewBox="0 0 ' + s.w + ' 205" preserveAspectRatio="xMinYMax meet" aria-hidden="true">' + s.svg + "</svg>";
+  }
+
+  // ---------- Python scenes ----------
+  // Intro: an AI robot hands over code; a highlight reads it line by line; the person checks it (✓).
+  function codeScene(lines) {
+    var g = '<line class="gr" x1="0" y1="250" x2="1110" y2="250"/>' +
+      '<line class="st thin" x1="70" y1="104" x2="70" y2="90"/><circle class="ambf a-blink" cx="70" cy="85" r="7"/>' +
+      '<rect class="st thin" x="42" y="104" width="56" height="44" rx="10"/><circle class="tlf a-blink d3" cx="58" cy="126" r="5"/><circle class="tlf a-blink d3" cx="82" cy="126" r="5"/>' +
+      '<rect class="st thin" x="48" y="154" width="44" height="52" rx="7"/><text x="70" y="186" text-anchor="middle" style="font-size:14px;letter-spacing:.1em">AI</text>' +
+      '<line class="st thin" x1="60" y1="206" x2="60" y2="250"/><line class="st thin" x1="80" y1="206" x2="80" y2="250"/>' +
+      '<path class="st thin" d="M48 166 L30 190"/><path class="st thin" d="M92 166 L124 150"/>' +
+      '<path d="M150 20 H774 A16 16 0 0 1 790 36 V204 A16 16 0 0 1 774 220 H166 A16 16 0 0 1 150 204 V166 L126 154 L150 144 V36 A16 16 0 0 1 166 20 Z" fill="#F6F4EE" fill-opacity=".05" stroke="#F6F4EE" stroke-width="4" stroke-linejoin="round"/>' +
+      '<rect class="a-read" x="166" y="54" width="608" height="38" rx="6" fill="#E3A33B" fill-opacity=".16"/>';
+    lines.slice(0, 3).forEach(function (l, i) {
+      g += '<text class="code a-type" x="184" y="' + (82 + i * 45) + '" style="animation-delay:' + (0.6 + i * 0.4) + 's">' + esc(l) + "</text>";
+    });
+    g += '<g class="badge"><circle cx="790" cy="22" r="30" fill="#0E9AA3"/></g>' +
+      '<path class="chk" d="M776 22 L787 33 L806 10" fill="none" stroke="#F6F4EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<g class="a-bob"><circle class="st" cx="890" cy="150" r="16"/><line class="st" x1="890" y1="166" x2="890" y2="214"/>' +
+      '<path class="st" d="M874 250 L890 214 L906 250"/><path class="st" d="M890 182 L906 206"/></g>' +
+      '<g class="a-scan"><path class="st" d="M890 182 L850 172 L800 164"/><circle class="st thin amb" cx="778" cy="158" r="22"/></g>';
+    return '<svg class="fig wide fade" data-step="0" style="transition-delay:.9s" viewBox="0 0 1110 260" aria-hidden="true">' + g + "</svg>";
+  }
+  var COLSCENES = {
+    // Focus: a person inspects a DataFrame; the highlighted row moves (filter), small bars (groupby).
+    focus: { w: 650, cls: "", svg:
+      '<line class="gr" x1="0" y1="165" x2="650" y2="165"/>' +
+      '<rect x="230" y="14" width="330" height="28" fill="#E3A33B" fill-opacity=".25"/>' +
+      '<rect class="a-filter" x="232" y="44" width="326" height="24" fill="#E3A33B" fill-opacity=".32"/>' +
+      '<rect class="st thin" x="230" y="14" width="330" height="140" rx="4"/>' +
+      '<path class="st thin" style="opacity:.35" d="M230 42 H560 M230 70 H560 M230 98 H560 M230 126 H560 M312 14 V154 M395 14 V154 M477 14 V154"/>' +
+      '<rect class="ambf" x="584" y="114" width="14" height="40" rx="2"/><rect class="ambf" x="604" y="84" width="14" height="70" rx="2"/><rect class="ambf" x="624" y="100" width="14" height="54" rx="2"/>' +
+      '<g class="a-bob"><circle class="st" cx="110" cy="72" r="14"/><line class="st" x1="110" y1="86" x2="110" y2="126"/>' +
+      '<path class="st" d="M96 165 L110 126 L124 165"/><path class="st" d="M110 98 L94 120"/>' +
+      '<g class="a-scan"><path class="st" d="M110 98 L150 86 L178 76"/><circle class="st thin amb" cx="198" cy="66" r="18"/></g></g>' },
+    // Skip for now: calmly putting "pkg" on the LATER shelf next to OOP and Django.
+    skip: { w: 410, cls: " mutefig", svg:
+      '<line class="gr" x1="0" y1="165" x2="410" y2="165"/>' +
+      '<path class="st thin" d="M190 96 H400 M206 96 V165 M384 96 V165"/>' +
+      '<rect class="st thin" x="200" y="58" width="80" height="38" rx="4"/><text x="240" y="83" text-anchor="middle">OOP</text>' +
+      '<rect class="st thin" x="290" y="58" width="100" height="38" rx="4"/><text x="340" y="83" text-anchor="middle">Django</text>' +
+      '<text x="295" y="128" text-anchor="middle" style="font-size:15px;letter-spacing:.2em">LATER</text>' +
+      '<circle class="st" cx="100" cy="88" r="14"/><line class="st" x1="100" y1="102" x2="100" y2="134"/><path class="st" d="M88 165 L100 134 L112 165"/>' +
+      '<g class="a-bob"><path class="st" d="M100 112 L76 90 L78 44 M100 112 L124 90 L122 44"/>' +
+      '<rect class="st thin" x="62" y="8" width="76" height="34" rx="4"/><text x="100" y="31" text-anchor="middle">pkg</text></g>' }
+  };
+  function colScene(name) {
+    var s = COLSCENES[name]; if (!s) return "";
+    return '<svg class="fig colscene' + s.cls + '" viewBox="0 0 ' + s.w + ' 170" preserveAspectRatio="xMinYMax meet" aria-hidden="true">' + s.svg + "</svg>";
+  }
+  // Checklist: ticking off the list (left); AI as an assistant hands over code, and the person checks it (right).
+  function checklistScene() {
+    var g = '<line class="gr" x1="0" y1="165" x2="1110" y2="165"/>' +
+      '<rect class="st thin" x="110" y="30" width="110" height="130" rx="8"/><rect class="st thin" x="145" y="22" width="40" height="14" rx="4"/>';
+    for (var i = 0; i < 4; i++) {
+      var y = 62 + i * 26;
+      g += '<path class="st thin amb tick" style="animation-delay:' + (0.8 + i * 0.35) + 's" d="M124 ' + y + ' L130 ' + (y + 6) + ' L142 ' + (y - 8) + '"/>' +
+        '<line class="st thin" style="opacity:.45" x1="152" y1="' + y + '" x2="' + (204 - (i % 2) * 14) + '" y2="' + y + '"/>';
+    }
+    g += '<circle class="st" cx="60" cy="80" r="14"/><line class="st" x1="60" y1="94" x2="60" y2="134"/>' +
+      '<path class="st" d="M48 165 L60 134 L72 165"/><path class="st" d="M60 106 L92 118 L110 112"/><path class="st a-typing" d="M60 106 L94 96 L122 72"/>' +
+      '<line class="st thin" x1="640" y1="46" x2="640" y2="34"/><circle class="ambf a-blink" cx="640" cy="29" r="6"/>' +
+      '<rect class="st thin" x="614" y="46" width="52" height="40" rx="9"/><circle class="tlf a-blink d3" cx="630" cy="66" r="5"/><circle class="tlf a-blink d3" cx="650" cy="66" r="5"/>' +
+      '<rect class="st thin" x="620" y="92" width="40" height="44" rx="6"/><text x="640" y="120" text-anchor="middle" style="font-size:13px;letter-spacing:.1em">AI</text>' +
+      '<line class="st thin" x1="630" y1="136" x2="630" y2="165"/><line class="st thin" x1="650" y1="136" x2="650" y2="165"/>' +
+      '<path class="st thin" d="M620 104 L604 124"/><path class="st thin" d="M660 104 L700 96"/>' +
+      '<rect x="700" y="44" width="170" height="92" rx="10" fill="#F6F4EE" fill-opacity=".05" stroke="#F6F4EE" stroke-width="4"/>' +
+      '<rect class="cf" x="718" y="64" width="120" height="8" rx="4" style="opacity:.35"/><rect class="cf" x="718" y="86" width="90" height="8" rx="4" style="opacity:.35"/><rect class="cf" x="718" y="108" width="130" height="8" rx="4" style="opacity:.35"/>' +
+      '<g class="badge"><circle cx="870" cy="44" r="20" fill="#0E9AA3"/></g>' +
+      '<path class="chk" d="M861 44 L868 51 L880 36" fill="none" stroke="#F6F4EE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<g class="a-bob"><circle class="st" cx="990" cy="80" r="14"/><line class="st" x1="990" y1="94" x2="990" y2="134"/>' +
+      '<path class="st" d="M978 165 L990 134 L1002 165"/><path class="st" d="M990 106 L940 100 L884 98"/><path class="st" d="M990 106 L1010 92 L1012 70"/></g>';
+    return '<svg class="fig wide2 fade" data-step="0" style="transition-delay:.4s" viewBox="0 0 1110 170" aria-hidden="true">' + g + "</svg>";
+  }
+  function items(list, mk, base) {
+    return (list || []).map(function (t, i) {
+      return '<div class="li"><span class="mk" style="animation-delay:' + (base + i * 0.15).toFixed(2) + 's">' + mk + "</span><span>" + esc(t) + "</span></div>";
+    }).join("");
+  }
+
+  // ---------- render ----------
+  var label = '<div class="label">' + esc(S.label || "") + "</div>";
+  var R = {
+    intro: function (d) {
+      return label + '<div class="area"><h1 class="title-lg" data-step="0">' + md(d.title) + '</h1><div class="rule fade" data-step="0"></div>' +
+        '<p class="lead" data-step="0" style="transition-delay:.5s">' + md(d.line) + "</p>" + codeScene(d.code || []) + "</div>";
+    },
+    focus: function (d) {
+      return label + '<div class="area"><h2 class="title-md" data-step="0">' + md(d.title) + "</h2>" +
+        '<div class="cols"><div class="fade" data-step="0">' + colScene("focus") + '<div class="ch focus">' + esc(d.focusHead) + "</div>" + items(d.focus, "✓", 0.6) + "</div>" +
+        '<div class="skipcol fade" data-step="1">' + colScene("skip") + '<div class="ch skip">' + esc(d.skipHead) + "</div>" + items(d.skip, "–", 0.3) + "</div></div></div>";
+    },
+    checklist: function (d) {
+      var c = d.columns || [];
+      function col(x, s, base) {
+        return '<div class="fade" data-step="' + s + '"><div class="ch focus">' + esc(x.head) + (x.sub ? "<small>" + esc(x.sub) + "</small>" : "") + "</div>" + items(x.items, "✓", base) + "</div>";
+      }
+      return label + '<div class="area"><h2 class="title-md" data-step="0">' + md(d.title) + "</h2>" + checklistScene() +
+        '<div class="cols even">' + (c[0] ? col(c[0], 0, 0.6) : "") + (c[1] ? col(c[1], 1, 0.3) : "") + "</div>" +
+        (d.line ? '<p class="bottom tight" data-step="1" style="transition-delay:.9s">' + md(d.line) + "</p>" : "") + "</div>";
+    },
+    foundations: function (d) {
+      var boxes = (d.boxes || []).map(function (b, i) {
+        return '<div class="box' + (i === 0 ? " first" : "") + '" data-step="0" style="--c:' + col(b.color) + ";transition-delay:" + (0.9 + i * 0.15) + 's">' +
+          '<span class="bn">' + String(i + 1).padStart(2, "0") + "</span>" +
+          '<span class="bt">' + md(b.name) + "</span>" +
+          (i === 0 && d.startLabel ? '<span class="here">' + esc(d.startLabel) + "</span>" : "") + "</div>";
+      }).join("");
+      return label + '<div class="area">' +
+        (d.kicker ? '<div class="kicker" data-step="0">' + esc(d.kicker) + "</div>" : "") +
+        '<h1 class="title-big" data-step="0" style="transition-delay:.15s">' + md(d.title) + '</h1><div class="rule fade" data-step="0"></div>' +
+        (d.subtitle ? '<p class="sub" data-step="0" style="transition-delay:.6s">' + md(d.subtitle) + "</p>" : "") +
+        '<div class="boxes">' + boxes + "</div>" + stairsHero(d.boxes || []) + "</div>";
+    },
+    timeline: function (d) {
+      var ev = d.events || [];
+      var items = ev.map(function (e, i) {
+        return '<div class="ev fade' + (i === ev.length - 1 ? " now" : "") + '" data-step="' + i + '" style="--c:' + col(e.color) + '">' +
+          scene(e.scene) + '<div class="dot"></div>' +
+          '<div class="when">' + md(e.when) + '</div><div class="what">' + md(e.what) + "</div></div>";
+      }).join("");
+      return label + '<div class="area"><h2 class="title-md" data-step="0">' + md(d.title) + "</h2>" +
+        '<div class="timeline"><div class="track"><i></i></div>' + items + "</div>" +
+        (d.line ? '<p class="bottom" data-step="' + Math.max(0, ev.length - 1) + '" style="transition-delay:1s">' + md(d.line) + "</p>" : "") + "</div>";
+    }
+  };
+
+  var slides = deck.slides.map(function (d) {
+    var el = document.createElement("section");
+    el.className = "slide";
+    var fn = R[d.kind];
+    el.innerHTML = fn ? fn(d, deck.slides) : label + '<div class="area"><h2 class="title-md">Unknown slide kind: ' + esc(d.kind) + "</h2></div>";
+    slidesEl.appendChild(el);
+    var steps = Array.prototype.slice.call(el.querySelectorAll("[data-step]"));
+    var max = steps.reduce(function (m, s) { return Math.max(m, +s.dataset.step || 0); }, 0);
+    return { el: el, data: d, steps: steps, max: max };
+  });
+
+  // ---------- scaling ----------
+  function fit() {
+    var sc = Math.min(innerWidth / W, innerHeight / H);
+    stage.style.transform = "translate(" + (innerWidth - W * sc) / 2 + "px," + (innerHeight - H * sc) / 2 + "px) scale(" + sc + ")";
+  }
+  addEventListener("resize", fit); fit();
+
+  // ---------- motion ----------
+  var motion = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function applyMotion() { body.classList.toggle("nomotion", !motion); }
+  if (S.showChrome) body.classList.add("chrome");
+
+  // ---------- navigation ----------
+  var cur = -1, step = 0, autoTimers = [];
+  function clearAuto() { autoTimers.forEach(clearTimeout); autoTimers = []; }
+
+  function show(i, s) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    var sl = slides[i];
+    s = Math.max(0, Math.min(sl.max, s));
+    var entering = i !== cur;
+    clearAuto();
+    if (entering) {
+      if (cur >= 0) { slides[cur].el.className = "slide"; slides[cur].steps.forEach(function (e) { e.classList.remove("on"); }); }
+      sl.el.classList.add("active");
+      void sl.el.offsetWidth; // restart transitions
+    }
+    cur = i; step = s;
+    sl.steps.forEach(function (e) { e.classList.toggle("on", +e.dataset.step <= s); });
+    for (var r = 1; r <= sl.max; r++) sl.el.classList.toggle("r" + r, s >= r);
+    if (entering && S.autoBuild && s < sl.max) {
+      for (var k = s + 1; k <= sl.max; k++) (function (k) {
+        autoTimers.push(setTimeout(function () { if (cur === i) show(i, k); }, (k - s) * (S.autoBuildMs || 1600)));
+      })(k);
+    }
+    try { history.replaceState(null, "", "#" + (i + 1) + "." + s); } catch (e) {}
+    document.querySelector("#progress i").style.width = ((i + (sl.max ? s / (sl.max + 1) : 0)) / (slides.length - 1 || 1) * 100) + "%";
+    document.getElementById("counter").textContent = (i + 1) + " / " + slides.length;
+    updateNotes();
+  }
+  function next() {
+    if (step < slides[cur].max && !(S.autoBuild && autoTimers.length)) show(cur, step + 1);
+    else if (step < slides[cur].max) show(cur, slides[cur].max);
+    else if (cur < slides.length - 1) show(cur + 1, 0);
+  }
+  function prev() {
+    if (step > 0) show(cur, step - 1);
+    else if (cur > 0) show(cur - 1, slides[cur - 1].max);
+  }
+  function fromHash() {
+    var m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
+    if (m) show(+m[1] - 1, +(m[2] || 0)); else show(0, 0);
+  }
+
+  // ---------- speaker notes (separate window so OBS doesn't capture them) ----------
+  var notesWin = null;
+  function notesHTML() {
+    var d = slides[cur].data, nx = slides[cur + 1];
+    return '<div style="font:600 13px/1 DM Sans,system-ui,sans-serif;letter-spacing:.15em;color:#E3A33B;margin-bottom:14px">SLIDE ' + (cur + 1) + " / " + slides.length +
+      " · STEP " + step + " / " + slides[cur].max + '</div><div style="font:400 22px/1.5 DM Sans,system-ui,sans-serif">' + esc(d.notes || "") +
+      '</div>' + (nx ? '<div style="margin-top:22px;font:400 15px/1.5 DM Sans,system-ui,sans-serif;color:#7E9396">Next: ' + esc(nx.data.notes || "") + "</div>" : "");
+  }
+  function updateNotes() {
+    if (notesWin && !notesWin.closed) { try { notesWin.document.getElementById("n").innerHTML = notesHTML(); } catch (e) {} }
+    if (body.classList.contains("notes-inline")) document.getElementById("notesbox").innerHTML = notesHTML();
+  }
+  function toggleNotes() {
+    if (notesWin && !notesWin.closed) { notesWin.close(); notesWin = null; return; }
+    if (body.classList.contains("notes-inline")) { body.classList.remove("notes-inline"); return; }
+    try { notesWin = window.open("", "speaker-notes", "width=560,height=420"); } catch (e) { notesWin = null; }
+    if (notesWin) {
+      notesWin.document.write('<!doctype html><title>Speaker notes</title><body style="margin:0;padding:28px;background:#10262B;color:#F6F4EE"><div id="n"></div></body>');
+      notesWin.document.close();
+      notesWin.document.addEventListener("keydown", onKey);
+    } else body.classList.add("notes-inline");
+    updateNotes();
+  }
+
+  // ---------- input ----------
+  var jumpBuf = "", jumpEl = document.getElementById("jump");
+  function setJump(v) { jumpBuf = v; jumpEl.textContent = "Go to slide " + v; jumpEl.style.display = v ? "block" : "none"; }
+  function onKey(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (/^\d$/.test(k)) { setJump(jumpBuf + k); return; }
+    if (k === "Enter" && jumpBuf) { show(+jumpBuf - 1, 0); setJump(""); e.preventDefault(); return; }
+    if (k === "Escape") { setJump(""); body.classList.remove("help", "black"); return; }
+    switch (k) {
+      case "ArrowRight": case "ArrowDown": case " ": case "PageDown": next(); break;
+      case "ArrowLeft": case "ArrowUp": case "PageUp": case "Backspace": prev(); break;
+      case "Home": show(0, 0); break;
+      case "End": show(slides.length - 1, slides[slides.length - 1].max); break;
+      case "f": case "F":
+        if (!document.fullscreenElement) { var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () {}); }
+        else document.exitFullscreen();
+        break;
+      case "n": case "N": toggleNotes(); break;
+      case "b": case "B": body.classList.toggle("black"); break;
+      case "m": case "M": motion = !motion; applyMotion(); break;
+      case "p": case "P": body.classList.toggle("chrome"); break;
+      case "h": case "H": case "?": body.classList.toggle("help"); break;
+      default: return;
+    }
+    e.preventDefault();
+  }
+  document.addEventListener("keydown", onKey);
+  document.addEventListener("click", function (e) {
+    if (body.classList.contains("help")) { body.classList.remove("help"); return; }
+    if (e.clientX < innerWidth * 0.12) prev(); else next();
+  });
+  var tx = null, ty = null;
+  document.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (tx == null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); e.preventDefault(); }
+    tx = null;
+  });
+  addEventListener("hashchange", function () {
+    var m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
+    if (m && (+m[1] - 1 !== cur || +(m[2] || 0) !== step)) fromHash();
+  });
+
+  applyMotion();
+  fromHash();
+})();
+</script>
+</body>
+</html>

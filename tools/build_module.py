@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
-"""Bundle a module's video decks into one self-contained HTML file with a sections menu.
+"""Bundle every module's video decks into one self-contained HTML file with a sections menu.
 
 Usage (from the project root):
     python3 tools/build_module.py
 
-Reads  Data Science Career transition Blue Print/Module1/Video{1..4}_Slides.html
-Writes Data Science Career transition Blue Print/Module1/Module1_Slides.html
+Reads  Data Science Career transition Blue Print/ModuleN/VideoN_Slides.html (listed in MODULES below)
+Writes Data Science Career transition Blue Print/Blueprint_Slides.html
 
 The separate VideoN_Slides.html files stay the editable sources: edit them, then rerun this script.
+To add a video or a module, add an entry to MODULES.
 """
 import html
 import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODULE_DIR = os.path.join(ROOT, "Data Science Career transition Blue Print", "Module1")
-OUT = os.path.join(MODULE_DIR, "Module1_Slides.html")
+COURSE_DIR = os.path.join(ROOT, "Data Science Career transition Blue Print")
+OUT = os.path.join(COURSE_DIR, "Blueprint_Slides.html")
 
 COURSE = "Data Science Career Transition Blueprint"
-MODULE = "Module 1"
-SECTIONS = [
+M1_SECTIONS = [
     {"file": "Video1_Slides.html", "title": "The identity of a data scientist", "acc": "amber",
      "about": "Who are you becoming? Five “is / is not” pairs, and the Morocco → Canada story.", "len": "~5 min", "fig": "mirror"},
     {"file": "Video2_Slides.html", "title": "The data roles, and what they pay", "acc": "teal",
@@ -28,6 +28,18 @@ SECTIONS = [
      "about": "Machine learning, experimentation, causality, and why ice cream doesn’t cause sunburns.", "len": "~8 min", "fig": "trio"},
     {"file": "Video4_Slides.html", "title": "Connecting the dots: one real problem", "acc": "teal",
      "about": "Customer lifetime value, from the first meeting to the final result, skill by skill.", "len": "~20–25 min", "fig": "dots"},
+]
+M2_SECTIONS = [
+    {"file": "Video1_Slides.html", "title": "Welcome, and why SQL comes first", "acc": "teal",
+     "about": "SQL, Python, statistics, machine learning. Why a 1970s language still runs today’s data.", "len": "~3 min", "fig": "steps", "num": 1},
+    {"file": "Video3_Slides.html", "title": "Python, part 1: pandas essentials", "acc": "amber",
+     "about": "AI writes code, you still read it. What to focus on in pandas, and what to skip for now.", "len": "Slides + VS Code", "fig": "check", "num": 3},
+    {"file": "Video4_Slides.html", "title": "Python, part 2: your checklist", "acc": "amber",
+     "about": "NumPy, dates, charts and scikit-learn, then the full Python checklist.", "len": "Slides + VS Code", "fig": "clipboard", "num": 4},
+]
+MODULES = [
+    {"dir": "Module1", "name": "Module 1", "theme": "The data scientist", "sections": M1_SECTIONS},
+    {"dir": "Module2", "name": "Module 2", "theme": "Foundations", "sections": M2_SECTIONS},
 ]
 
 # Added to every embedded deck: tells the main page about mouse moves (to show the back button),
@@ -52,6 +64,9 @@ FIGS = {
     "mirror": '<circle cx="40" cy="40" r="12"/><path d="M40 52 V86 M26 116 L40 86 L54 116 M40 64 L62 50 L70 30"/><circle class="f" cx="78" cy="20" r="10"/><rect class="a" x="100" y="20" width="44" height="90" rx="22"/>',
     "sign": '<circle cx="40" cy="40" r="12"/><path d="M40 52 V86 M26 116 L40 86 L54 116 M40 64 L62 54 L76 40"/><path d="M110 10 V116"/><path class="a" d="M108 22 H82 L74 30 L82 38 H108 M112 50 H138 L146 58 L138 66 H112 M108 78 H82 L74 86 L82 94 H108"/>',
     "trio": '<circle cx="24" cy="44" r="10"/><path d="M24 54 V84 M14 114 L24 84 L34 114"/><circle cx="80" cy="44" r="10"/><path d="M80 54 V84 M70 114 L80 84 L90 114"/><circle cx="136" cy="44" r="10"/><path d="M136 54 V84 M126 114 L136 84 L146 114"/><path class="a" d="M30 62 L52 46"/><rect class="a" x="64" y="10" width="32" height="20" rx="4"/><circle class="a" cx="150" cy="24" r="9"/>',
+    "steps": '<path class="a" d="M8 112 H58 V92 H8 Z"/><path d="M58 112 V72 H92 V52 H126 V32 H156 V112 Z"/><circle cx="33" cy="34" r="10"/><path d="M33 44 V68 M24 90 L33 68 L42 90 M33 54 L50 44 L60 26"/>',
+    "check": '<circle cx="34" cy="44" r="11"/><path d="M34 55 V84 M22 114 L34 84 L46 114 M34 66 L58 58 L72 50"/><rect x="78" y="22" width="70" height="60" rx="8"/><path d="M90 40 H120 M90 54 H134 M90 68 H112"/><path class="a" d="M118 92 L128 102 L148 78"/>',
+    "clipboard": '<circle cx="34" cy="44" r="11"/><path d="M34 55 V84 M22 114 L34 84 L46 114 M34 66 L62 72 M34 66 L66 56"/><rect x="74" y="20" width="64" height="88" rx="8"/><path class="a" d="M84 44 L90 50 L100 38 M84 68 L90 74 L100 62 M84 92 L90 98 L100 86"/><path d="M108 44 H128 M108 68 H128 M108 92 H124"/>',
     "dots": '<circle cx="30" cy="50" r="12"/><path d="M30 62 V90 M18 118 L30 90 L42 118 M30 72 L52 56 L66 34"/><path class="a" d="M82 30 L118 14 L150 50 L114 80 L80 66 Z"/><circle class="f" cx="82" cy="30" r="6"/><circle class="f" cx="150" cy="50" r="6"/><circle class="f" cx="80" cy="66" r="6"/>',
 }
 
@@ -63,31 +78,45 @@ def count_slides(src):
 
 
 def main():
-    decks, cards = [], []
-    for i, s in enumerate(SECTIONS, 1):
-        src = open(os.path.join(MODULE_DIR, s["file"]), encoding="utf-8").read()
-        n = count_slides(src)
-        # Insert before the page's real (last) </body>; the deck code itself contains "</body>" inside a string.
-        cut = src.rindex("</body>")
-        decks.append(src[:cut] + BRIDGE + src[cut:])
-        cards.append(f'''    <button class="card" data-i="{i - 1}" style="--acc: var(--{s["acc"]})">
-      <span class="go" aria-hidden="true">→</span>
-      <svg class="fig" viewBox="0 0 160 120" aria-hidden="true">{FIGS[s["fig"]]}</svg>
-      <span class="num">{html.escape(MODULE).upper()} · SECTION {i}</span>
-      <span class="h">{html.escape(s["title"])}</span>
-      <span class="p">{html.escape(s["about"])}</span>
-      <span class="meta"><span class="pill amb">{html.escape(s["len"])}</span><span class="pill">{n} slides</span></span>
-    </button>''')
+    decks, titles, groups = [], [], []
+    for m in MODULES:
+        cards = []
+        for j, s in enumerate(m["sections"], 1):
+            j = s.get("num", j)  # number by video, so gaps (a video with no slides) stay visible
+            src = open(os.path.join(COURSE_DIR, m["dir"], s["file"]), encoding="utf-8").read()
+            n = count_slides(src)
+            # Insert before the page's real (last) </body>; the deck code itself contains "</body>" inside a string.
+            cut = src.rindex("</body>")
+            decks.append(src[:cut] + BRIDGE + src[cut:])
+            titles.append(f"{m['name']} · Section {j}: {s['title']}")
+            cards.append(f'''      <button class="card" data-i="{len(decks) - 1}" style="--acc: var(--{s["acc"]})">
+        <span class="go" aria-hidden="true">→</span>
+        <svg class="fig" viewBox="0 0 160 120" aria-hidden="true">{FIGS[s["fig"]]}</svg>
+        <span class="num">{html.escape(m["name"]).upper()} · SECTION {j}</span>
+        <span class="h">{html.escape(s["title"])}</span>
+        <span class="p">{html.escape(s["about"])}</span>
+        <span class="meta"><span class="pill amb">{html.escape(s["len"])}</span><span class="pill">{n} slide{"s" if n != 1 else ""}</span></span>
+      </button>''')
+        count = len(m["sections"])
+        groups.append(f'''    <section class="module">
+      <h2 class="mhead"><span class="mname">{html.escape(m["name"])}</span><span class="mtheme">{html.escape(m["theme"])}</span>
+        <span class="mcount">{count} section{"s" if count != 1 else ""}</span></h2>
+      <div class="grid">
+{chr(10).join(cards)}
+      </div>
+    </section>''')
 
     # JSON-encode the decks; "</" is escaped so a deck's own </script> can't end this script early.
     decks_js = json.dumps(decks, ensure_ascii=False).replace("</", "<\\/")
-    titles_js = json.dumps([f"{MODULE} · Section {i}: {s['title']}" for i, s in enumerate(SECTIONS, 1)], ensure_ascii=False)
+    titles_js = json.dumps(titles, ensure_ascii=False)
+    total = len(decks)
+    keys = f"<kbd>1</kbd>–<kbd>{min(total, 9)}</kbd>"
 
-    page = PAGE.replace("{{COURSE}}", html.escape(COURSE)).replace("{{MODULE}}", html.escape(MODULE)) \
-               .replace("{{CARDS}}", "\n".join(cards)).replace("{{DECKS}}", decks_js).replace("{{TITLES}}", titles_js) \
-               .replace("{{COUNT}}", str(len(SECTIONS)))
+    page = PAGE.replace("{{COURSE}}", html.escape(COURSE)) \
+               .replace("{{MODULES}}", "\n".join(groups)).replace("{{DECKS}}", decks_js).replace("{{TITLES}}", titles_js) \
+               .replace("{{KEYS}}", keys).replace("{{NMOD}}", str(len(MODULES)))
     open(OUT, "w", encoding="utf-8").write(page)
-    print(f"Wrote {os.path.relpath(OUT, ROOT)} ({len(SECTIONS)} sections, {len(page) // 1024} KB)")
+    print(f"Wrote {os.path.relpath(OUT, ROOT)} ({len(MODULES)} modules, {total} sections, {len(page) // 1024} KB)")
 
 
 PAGE = r'''<!doctype html>
@@ -95,7 +124,7 @@ PAGE = r'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{MODULE}} Slides</title>
+<title>Blueprint Slides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -121,6 +150,11 @@ PAGE = r'''<!doctype html>
   h1 em { font-style: normal; color: var(--amber); }
   .lead { font: 400 clamp(17px, 2vw, 21px)/1.55 var(--sans); color: #C9D3D3; max-width: 640px; margin-top: 18px; }
   .rule { width: 120px; height: 4px; background: var(--amber); border-radius: 2px; margin: 32px 0 44px; }
+  .module + .module { margin-top: 60px; }
+  .mhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .mname { font: 700 30px/1.2 var(--serif); }
+  .mtheme { font: italic 400 24px/1.2 var(--serif); color: var(--amber); }
+  .mcount { font: 600 14px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-left: auto; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
   .card { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: flex; flex-direction: column; background: var(--card);
     border: 1px solid var(--line); border-top: 5px solid var(--acc); border-radius: 18px; padding: 26px 26px 24px;
@@ -157,14 +191,12 @@ PAGE = r'''<!doctype html>
 <main id="menu">
   <div class="wrap">
     <div class="kicker">{{COURSE}}</div>
-    <h1>{{MODULE}}: <em>choose a section</em></h1>
-    <p class="lead">Open a section's slides, press <b>F</b> for fullscreen, and click through while you record.</p>
+    <h1>Course slides: <em>choose a section</em></h1>
+    <p class="lead">{{NMOD}} modules. Open a section's slides, press <b>F</b> for fullscreen, and click through while you record.</p>
     <div class="rule"></div>
-    <div class="grid">
-{{CARDS}}
-    </div>
+{{MODULES}}
     <div class="tips">
-      <div>Press <kbd>1</kbd>–<kbd>{{COUNT}}</kbd> to open a section.</div>
+      <div>Press {{KEYS}} to open a section, counting across modules.</div>
       <div>In the slides: <kbd>→</kbd> / click next, <kbd>←</kbd> back, <kbd>F</kbd> fullscreen, <kbd>N</kbd> notes, <kbd>H</kbd> help.</div>
       <div>Move the mouse to show <b>← Sections</b>, or press <kbd>O</kbd>. The button hides itself, so it stays out of recordings.</div>
     </div>
