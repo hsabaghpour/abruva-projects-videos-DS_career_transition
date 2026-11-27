@@ -44,6 +44,8 @@ M2_SECTIONS = [
 M3_SECTIONS = [
     {"file": "Video1_Slides.html", "title": "How to approach a real-world project", "acc": "teal",
      "about": "One process, 11 steps: from the business problem to a saved model that predicts on new data.", "len": "Slides only", "fig": "path", "num": 1},
+    {"file": "Video2_Slides.html", "title": "3 projects for your portfolio", "acc": "coral",
+     "about": "Fraud detection, house prices, customer segmentation: the data, how to tackle each, how to measure it, and the trap.", "len": "Slides only", "fig": "trio", "num": 2},
 ]
 MODULES = [
     {"dir": "Module1", "name": "Module 1", "theme": "The data scientist", "sections": M1_SECTIONS},
